@@ -1,0 +1,4 @@
+- [] Unit tests
+- [] Clean up code
+- [] Handle edge cases, e.g. starting position is too low
+- [] Come up with optimizations, e.g. to interval calculation — ((n % d) + d) % d in % docs

@@ -1,0 +1,19 @@
+# TypeScript/Node
+node_modules/
+*.js.map
+*.d.ts
+dist/
+build/
+.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
