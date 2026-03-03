@@ -113,7 +113,11 @@ function getArpeggioShape(position: number, arpeggio: Arpeggio) {
     return shape;
 }
 
-const FRETS_PER_OCTAVE = 12;
+/** Normalize to the smallest non-negative position (same tone, first playable octave). */
+function toPlayablePosition(fret: number, fretOffset: number): number {
+    const raw = fret - fretOffset;
+    return raw >= 0 ? raw : ((raw % 12) + 12) % 12;
+}
 
 /**
  * Generates an arpeggio from the CAGED position and tone
@@ -121,17 +125,9 @@ const FRETS_PER_OCTAVE = 12;
  * @param cagedPosn 
  */
 export function getCagedArpeggio(tone: Tone, cagedPosn: CagedPosition) {
-    // 1. Get fret + string for start tone
     const { startTone, arpeggio } = CAGED_ARPEGGIOS[cagedPosn];
-    let fret = findFretByTone(tone, startTone.string);
-    let position = fret - startTone.fretOffset;
-
-    // If position is negative, the shape would sit below the nut; transpose up by octaves until playable
-    while (position < 0) {
-        fret += FRETS_PER_OCTAVE;
-        position = fret - startTone.fretOffset;
-    }
-
+    const fret = findFretByTone(tone, startTone.string);
+    const position = toPlayablePosition(fret, startTone.fretOffset);
     const shape = getArpeggioShape(position, arpeggio);
 
     return {
